@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="App de clima em HTML, CSS e JavaScript puro usando as APIs gratuitas da Open-Meteo.">
+  <title>App de Clima</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>🌦️ App de Clima</h1>
+      <p>Busque uma cidade e veja as condições atuais e a previsão dos próximos dias.</p>
+    </header>
+
+    <form id="form-busca" class="form-busca">
+      <label class="sr-only" for="cidade">Nome da cidade</label>
+      <input id="cidade" type="search" placeholder="Ex.: Cuiabá, São Paulo, Lisboa" autocomplete="off" required>
+      <button type="submit" id="botao-buscar">Buscar</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="resultado" class="resultado" hidden aria-label="Resultado da busca">
+      <div class="atual">
+        <div>
+          <h2 id="local"></h2>
+          <p id="condicao" class="condicao"></p>
+        </div>
+        <p class="temperatura"><span id="temperatura"></span>°C</p>
+      </div>
+
+      <ul class="detalhes">
+        <li><span>Sensação térmica</span><strong id="sensacao"></strong></li>
+        <li><span>Umidade</span><strong id="umidade"></strong></li>
+        <li><span>Vento</span><strong id="vento"></strong></li>
+      </ul>
+
+      <h3>Próximos dias</h3>
+      <ul id="previsao" class="previsao"></ul>
+    </section>
+
+    <footer class="app-footer">
+      <p>Dados meteorológicos da <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+    </footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
